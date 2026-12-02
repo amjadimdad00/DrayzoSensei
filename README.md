@@ -28,7 +28,25 @@
 
 ## 🌷 A little introduction
 
-DrayzoSensei is a one-page home for a gaming creator and the community around him. It brings creator highlights, social links, audience snapshots, collaboration details, and contact options together in one playful place.
+DrayzoSensei is a one-page home for a gaming creator and the community around them. It brings creator highlights, social links, audience snapshots, collaboration details, and contact options together in one playful place.
+
+## 📚 Documentation
+
+Comprehensive documentation is available in the `docs` folder:
+
+| Document | Description |
+|----------|-------------|
+| **[MAIN_PROJECT_DOCS.md](docs/MAIN_PROJECT_DOCS.md)** | Project overview, architecture, features, and tech stack |
+| **[STATS_SYSTEM.md](docs/STATS_SYSTEM.md)** | How the stats update system works |
+| **[THEME_STYLES.md](docs/THEME_STYLES.md)** | Design system, colors, typography, and animations |
+| **[JAVASCRIPT_FEATURES.md](docs/JAVASCRIPT_FEATURES.md)** | Client-side functionality documentation |
+| **[CONFIG_STATS_FORMAT.md](docs/CONFIG_STATS_FORMAT.md)** | Complete `stats.json` configuration reference |
+| **[CUSTOMIZATION_GUIDE.md](docs/CUSTOMIZATION_GUIDE.md)** | How to customize colors, content, and layout |
+
+### Quick Links
+
+- **[UPDATE_STATS_QUICK_GUIDE.md](docs/UPDATE_STATS_QUICK_GUIDE.md)** - Quick reference for updating stats
+- **[STATS_INSTRUCTIONS.md](docs/STATS_INSTRUCTIONS.md)** - Detailed instructions for updating stats
 
 ## 🫧 Stats that are easy to update
 
@@ -59,12 +77,13 @@ DrayzoSensei/
 │   └── proof/        # Analytics screenshots
 ├── config/
 │   └── stats.json    # All social media stats (easy to update!)
-├── docs/             # Documentation (stats instructions, guides)
+├── docs/             # Documentation (everything you need to know!)
 ├── js/
-│   └── update-stats.js # Auto-formats and calculates stats from stats.json
+│   ├── script.js         # Site functionality (menu, marquee, animations)
+│   └── update-stats.js   # Auto-formats and calculates stats from stats.json
+├── css/
+│   └── styles.css      # All styling (variables, layouts, animations)
 ├── index.html
-├── script.js         # Site functionality (menu, marquee, animations)
-├── styles.css
 ├── LICENSE
 ├── README.md
 ├── robots.txt
