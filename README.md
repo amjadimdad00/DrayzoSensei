@@ -30,6 +30,10 @@
 
 DrayzoSensei is a one-page home for a gaming creator and the community around him. It brings creator highlights, social links, audience snapshots, collaboration details, and contact options together in one playful place.
 
+## 🫧 Stats that are easy to update
+
+All social media stats are managed in a single [`config/stats.json`](config/stats.json) file. Just update the numbers and refresh - the site auto-formats values (95004 → 95k) and calculates non-followers automatically.
+
 ## 💌 Take a peek around
 
 | ୨୧                    | What you'll find                                                                        |
@@ -45,11 +49,31 @@ DrayzoSensei is a one-page home for a gaming creator and the community around hi
 
 A dark berry backdrop, rosy accents, rounded cards, and cheerful display type set the scene. The page uses **Fredoka**, **Pixelify Sans**, and **Nunito**, with system-font fallbacks. Its motion and decorative touches are designed to step aside when reduced motion is preferred.
 
+## 📁 Project structure
+
+```
+DrayzoSensei/
+├── assets/
+│   ├── favicon/      # Favicon files and manifest
+│   ├── imgs/         # Images (logo, OG image)
+│   └── proof/        # Analytics screenshots
+├── config/
+│   └── stats.json    # All social media stats (easy to update!)
+├── docs/             # Documentation (stats instructions, guides)
+├── js/
+│   └── update-stats.js # Auto-formats and calculates stats from stats.json
+├── index.html
+├── script.js         # Site functionality (menu, marquee, animations)
+├── styles.css
+├── LICENSE
+├── README.md
+├── robots.txt
+└── sitemap.xml
+```
+
 ## 🫧 A note about the numbers
 
 Audience figures and charts on the page are static snapshots, not live platform data. They may change over time and should not be read as real-time analytics.
-
----
 
 ## 🔒 Please respect the work
 

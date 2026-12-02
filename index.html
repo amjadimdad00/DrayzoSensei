@@ -44,16 +44,10 @@
     <!-- Performance -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="dns-prefetch" />
     <!-- Fonts -->
     <link
-      as="style"
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@500;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap"
-      rel="preload"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@500;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap"
-      media="print"
-      onload="this.media = 'all'"
       rel="stylesheet"
     />
     <noscript>
@@ -63,8 +57,9 @@
       />
     </noscript>
     <!-- Styles & Scripts -->
-    <link href="/styles.css" rel="stylesheet" />
-    <script defer="" src="/script.js"></script>
+    <link href="/css/styles.css" rel="stylesheet" />
+    <script src="/js/script.js" defer></script>
+    <script src="/js/update-stats.js" defer></script>
     <!-- Open Graph -->
     <meta content="website" property="og:type" />
     <meta content="en_PK" property="og:locale" />
@@ -344,16 +339,16 @@
             </div>
             <div class="pstats">
               <div>
-                <b> 187 </b>
-                <small> subscribers </small>
+                <b id="youtube-subscribers">197</b>
+                <small>subscribers</small>
               </div>
               <div>
-                <b> 80.1k </b>
-                <small> views / 90d </small>
+                <b id="youtube-views">95k</b>
+                <small>views / 90d</small>
               </div>
               <div>
-                <b> 30+ </b>
-                <small> discord </small>
+                <b id="discord-members">33+</b>
+                <small>discord</small>
               </div>
             </div>
             <div class="biotext">
@@ -404,7 +399,7 @@
                 <use href="#i-discord"></use>
               </svg>
             </span>
-            <div class="num">30+</div>
+            <div class="num" id="discord-members-2">33+</div>
             <p>Community in the Making</p>
           </div>
           <div class="card stat rv">
@@ -413,7 +408,7 @@
                 <use href="#i-instagram"></use>
               </svg>
             </span>
-            <div class="num">6,102</div>
+            <div class="num" id="instagram-views-2">9,797</div>
             <p>Instagram views (90 days)</p>
           </div>
           <div class="card stat rv">
@@ -422,12 +417,12 @@
                 <use href="#i-youtube"></use>
               </svg>
             </span>
-            <div class="num">80,150+</div>
+            <div class="num" id="youtube-views-2">95,004+</div>
             <p>YouTube views (90 days)</p>
           </div>
           <div class="card stat rv">
             <span class="ico"> 💬 </span>
-            <div class="num">10+</div>
+            <div class="num" id="discord-online-2">12+</div>
             <p>Members online at any time</p>
           </div>
         </div>
@@ -457,9 +452,9 @@
               </div>
               <h3>Discord</h3>
             </div>
-            <div class="big">30+</div>
+            <div class="big" id="discord-big">33+</div>
             <div class="sub">members &middot; discord.gg/AuHjm4zj4H</div>
-            <ul>
+            <ul id="discord-ul">
               <li>A growing community from the beginning</li>
               <li>
                 Inclusive Pakistani gaming community, welcoming everyone
@@ -488,12 +483,12 @@
               </div>
               <h3>Instagram</h3>
             </div>
-            <div class="big">6.10k</div>
+            <div class="big" id="instagram-big">9.79k</div>
             <div class="sub">views &middot; @drayzosensei</div>
-            <ul>
-              <li>6.10k views in 90 days</li>
-              <li>5.98k views from non-followers (98%)</li>
-              <li>340+ profile interactions, 250+ accounts engaged</li>
+            <ul id="instagram-ul">
+              <li>9.79k views in 90 days</li>
+              <li>9.57k views from non-followers (97.7%)</li>
+              <li>594+ profile interactions, 430+ accounts engaged</li>
               <li>Thank you for your support!</li>
             </ul>
           </a>
@@ -516,13 +511,13 @@
               </div>
               <h3>YouTube</h3>
             </div>
-            <div class="big">187+</div>
+            <div class="big" id="youtube-big">197+</div>
             <div class="sub">subscribers &middot; @drayzosensei</div>
-            <ul>
-              <li>80k views in 90 days (+86%)</li>
-              <li>300 watch hours (+80%)</li>
-              <li>+184 subscribers in 90 days</li>
-              <li>42 uploads across Shorts, videos &amp; livestreams</li>
+            <ul id="youtube-ul">
+              <li>95k views in 90 days</li>
+              <li>375.4 watch hours</li>
+              <li>+172 subscribers in 90 days</li>
+              <li>46 uploads across Shorts, Videos &amp; Livestreams</li>
             </ul>
           </a>
         </div>
@@ -569,15 +564,15 @@
           </div>
           <div class="grid g2">
             <div class="card stat rv">
-              <div class="num">30+</div>
+              <div class="num" id="discord-members-3">33+</div>
               <p>Members</p>
             </div>
             <div class="card stat rv">
-              <div class="num">10+</div>
+              <div class="num" id="discord-online-3">12+</div>
               <p>Online now 🟢</p>
             </div>
             <div class="card stat rv">
-              <div class="num">15+</div>
+              <div class="num" id="discord-invite-uses-2">18+</div>
               <p>Invite link uses</p>
             </div>
             <div class="card stat rv">
@@ -647,10 +642,10 @@
                   </svg>
                   YouTube
                 </span>
-                <span> 80k </span>
+                <span id="youtube-bar-text"> 95k </span>
               </div>
               <div class="track">
-                <div class="fill" style="width: 60%"></div>
+                <div class="fill" id="youtube-bar-fill" style="width: 60%"></div>
               </div>
             </div>
             <div class="bar">
@@ -661,10 +656,10 @@
                   </svg>
                   Instagram
                 </span>
-                <span> 6.1k </span>
+                <span id="instagram-bar-text"> 9.79k </span>
               </div>
               <div class="track">
-                <div class="fill" style="width: 30%"></div>
+                <div class="fill" id="instagram-bar-fill" style="width: 30%"></div>
               </div>
             </div>
             <div class="bar lav">
@@ -675,34 +670,34 @@
                   </svg>
                   Discord
                 </span>
-                <span> 30+ </span>
+                <span id="discord-bar-text"> 33+ </span>
               </div>
               <div class="track">
-                <div class="fill" style="width: 15%"></div>
+                <div class="fill" id="discord-bar-fill" style="width: 15%"></div>
               </div>
             </div>
             <div class="grid g3 micro-stats">
               <div class="stat">
-                <div class="num">187+</div>
+                <div class="num" id="youtube-subscribers-2">197+</div>
                 <p>YouTube Subscribers</p>
               </div>
               <div class="stat">
-                <div class="num">340+</div>
+                <div class="num" id="instagram-profile-interactions-2">594+</div>
                 <p>Profile Interactions</p>
               </div>
               <div class="stat">
-                <div class="num">300</div>
+                <div class="num" id="youtube-watch-hours-2">375.4</div>
                 <p>YT Watch Hours</p>
               </div>
             </div>
           </div>
           <div class="card rv center">
             <div class="donut" style="--p: 98%">
-              <b> 98% </b>
+              <b id="non-followers-percentage"> 97.7% </b>
             </div>
             <h3 class="fred donut-title">of views come from non-followers</h3>
             <p class="lead donut-copy">
-              5,998 of 6,102 views were people who didn't already follow me.
+              <span id="instagram-non-followers-raw">9,572</span> of <span id="instagram-views-raw">9,797</span> views were people who didn't already follow me.
               Your brands get discovered by new audiences, not just existing
               fans.
             </p>
@@ -720,69 +715,69 @@
           <div class="card rv">
             <h3 class="fred chart-title">Age range</h3>
             <div class="bar lav">
-              <div class="lbl"><span>13–17</span><span>7.5%</span></div>
+              <div class="lbl"><span>13–17</span><span class="age-percentage">8.6%</span></div>
               <div class="track">
-                <div class="fill" style="width: 7.5%"></div>
+                <div class="fill" data-age-range="13-17" style="width: 8.6%"></div>
               </div>
             </div>
             <div class="bar lav">
-              <div class="lbl"><span>18–24</span><span>11.7%</span></div>
+              <div class="lbl"><span>18–24</span><span class="age-percentage">14.2%</span></div>
               <div class="track">
-                <div class="fill" style="width: 11.7%"></div>
+                <div class="fill" data-age-range="18-24" style="width: 14.2%"></div>
               </div>
             </div>
             <div class="bar">
-              <div class="lbl"><span>25–34</span><span>31.8%</span></div>
+              <div class="lbl"><span>25–34</span><span class="age-percentage">36.8%</span></div>
               <div class="track">
-                <div class="fill" style="width: 31.8%"></div>
+                <div class="fill" data-age-range="25-34" style="width: 36.8%"></div>
               </div>
             </div>
             <div class="bar">
-              <div class="lbl"><span>35–44</span><span>35.4%</span></div>
+              <div class="lbl"><span>35–44</span><span class="age-percentage">30.5%</span></div>
               <div class="track">
-                <div class="fill" style="width: 35.4%"></div>
+                <div class="fill" data-age-range="35-44" style="width: 30.5%"></div>
               </div>
             </div>
             <div class="bar lav">
-              <div class="lbl"><span>45+</span><span>13.6%</span></div>
+              <div class="lbl"><span>45+</span><span class="age-percentage">10%</span></div>
               <div class="track">
-                <div class="fill" style="width: 13.6%"></div>
+                <div class="fill" data-age-range="45+" style="width: 10%"></div>
               </div>
             </div>
-            <p class="note">♡ 43.5% of my audience is aged 18–34</p>
+            <p id="audiencenote" class="note">♡ <span id="audience-18-34-percentage">51%</span> of my audience is aged 18–34</p>
           </div>
           <div class="card rv">
             <h3 class="fred chart-title">Top countries</h3>
             <div class="bar">
-              <div class="lbl"><span>🇵🇰 Pakistan</span><span>27.5%</span></div>
+              <div class="lbl"><span>🇵🇰 Pakistan</span><span class="country-percentage">43.5%</span></div>
               <div class="track">
-                <div class="fill" style="width: 27.5%"></div>
+                <div class="fill" data-country="Pakistan" style="width: 43.5%"></div>
               </div>
             </div>
             <div class="bar">
-              <div class="lbl"><span>🇮🇳 India</span><span>47.3%</span></div>
+              <div class="lbl"><span>🇮🇳 India</span><span class="country-percentage">26.8%</span></div>
               <div class="track">
-                <div class="fill" style="width: 47.3%"></div>
+                <div class="fill" data-country="India" style="width: 26.8%"></div>
               </div>
             </div>
             <div class="bar lav">
-              <div class="lbl"><span>🇧🇩 Bangladesh</span><span>3.7%</span></div>
+              <div class="lbl"><span>🇧🇩 Bangladesh</span><span class="country-percentage">3.6%</span></div>
               <div class="track">
-                <div class="fill" style="width: 3.7%"></div>
-              </div>
-            </div>
-            <div class="bar lav">
-              <div class="lbl"><span>🇳🇵 Nepal</span><span>1.9%</span></div>
-              <div class="track">
-                <div class="fill" style="width: 1.9%"></div>
+                <div class="fill" data-country="Bangladesh" style="width: 3.6%"></div>
               </div>
             </div>
             <div class="bar lav">
               <div class="lbl">
-                <span>🇺🇸 United States</span><span>1.1%</span>
+                <span>🇺🇸 United States</span><span class="country-percentage">3.2%</span>
               </div>
               <div class="track">
-                <div class="fill" style="width: 1.1%"></div>
+                <div class="fill" data-country="United States" style="width: 3.2%"></div>
+              </div>
+            </div>
+            <div class="bar lav">
+              <div class="lbl"><span>🇧🇷 Brazil</span><span class="country-percentage">2.3%</span></div>
+              <div class="track">
+                <div class="fill" data-country="Brazil" style="width: 2.3%"></div>
               </div>
             </div>
             <p class="note">
@@ -893,6 +888,7 @@
                 <source
                   srcset="/assets/proof/ig-views.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/ig-views.webp"
@@ -919,6 +915,7 @@
                 <source
                   srcset="/assets/proof/ig-interactions.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/ig-interactions.webp"
@@ -945,6 +942,7 @@
                 <source
                   srcset="/assets/proof/yt-audiencegraph.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/yt-audiencegraph.webp"
@@ -971,6 +969,7 @@
                 <source
                   srcset="/assets/proof/yt-90days.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/yt-90days.webp"
@@ -995,6 +994,7 @@
                 <source
                   srcset="/assets/proof/yt-content.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/yt-content.webp"
@@ -1019,6 +1019,7 @@
                 <source
                   srcset="/assets/proof/yt-audience.webp"
                   type="image/webp"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
                 <img
                   src="/assets/proof/yt-audience.webp"

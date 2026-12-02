@@ -18,6 +18,14 @@
     .map((word) => `<span>${word}</span><span class="hearty">♡</span>`)
     .join("");
   document.getElementById("mq").innerHTML = marqueeItems + marqueeItems;
+  
+  // Ensure marquee has content to scroll
+  const marqueeTrack = document.getElementById("mq");
+  if (marqueeTrack) {
+    // Pre-calculate content to prevent layout shifts
+    marqueeTrack.style.minWidth = `${marqueeTrack.scrollWidth}px`;
+  }
+  
   document.querySelectorAll(".currentYear").forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
@@ -49,7 +57,8 @@
   });
 
   const revealElements = document.querySelectorAll(".rv");
-  revealElements.forEach((element) => {
+  const revealElementsList = [...revealElements];
+  revealElementsList.forEach((element) => {
     const siblings = [...element.parentElement.children].filter((child) =>
       child.classList.contains("rv"),
     );
@@ -65,9 +74,9 @@
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15 },
+    { threshold: 0.1 },
   );
-  revealElements.forEach((element) => {
+  revealElementsList.forEach((element) => {
     revealObserver.observe(element);
   });
 
@@ -208,14 +217,11 @@
 
   resizeCanvas();
   let resizeFrame = 0;
-  window.addEventListener(
-    "resize",
-    () => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(resizeCanvas);
-    },
-    { passive: true },
-  );
+  const onResize = () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(resizeCanvas);
+  };
+  window.addEventListener("resize", onResize, { passive: true });
   let animationFrame = 0;
   const drawParticles = (time) => {
     context.clearRect(0, 0, canvasWidth, canvasHeight);
@@ -245,7 +251,7 @@
     animationFrame = requestAnimationFrame(drawParticles);
   };
   const startParticleAnimation = () => {
-    if (!document.hidden && !animationFrame)
+    if (!reduceMotion && !document.hidden && !animationFrame)
       animationFrame = requestAnimationFrame(drawParticles);
   };
   document.addEventListener("visibilitychange", () => {
@@ -270,12 +276,12 @@
   }
 
   let lastSparkAt = 0;
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      const now = performance.now();
-      if (now - lastSparkAt < 45 || event.pointerType !== "mouse") return;
-      lastSparkAt = now;
+  let sparkFrame = 0;
+  const onPointerMove = (event) => {
+    const now = performance.now();
+    if (now - lastSparkAt < 45 || event.pointerType !== "mouse" || sparkFrame) return;
+    lastSparkAt = now;
+    sparkFrame = requestAnimationFrame(() => {
       const spark = document.createElement("span");
       spark.className = "spark";
       spark.setAttribute("aria-hidden", "true");
@@ -287,9 +293,10 @@
       spark.style.setProperty("--dy", `${10 + Math.random() * 25}px`);
       document.body.append(spark);
       window.setTimeout(() => spark.remove(), 900);
-    },
-    { passive: true },
-  );
+      sparkFrame = 0;
+    });
+  };
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
 
   window.addEventListener("click", (event) => {
     const fragment = document.createDocumentFragment();

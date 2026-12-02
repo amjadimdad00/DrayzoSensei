@@ -1,0 +1,39 @@
+{
+  "lastUpdated": "2026-12-2",
+  "socialStats": {
+    "youtube": {
+      "subscribers": 201,
+      "subscribers90d": 171,
+      "views90d": 95384,
+      "watchHours": 377.4,
+      "uploads": 48
+    },
+    "instagram": {
+      "views90d": 11311,
+      "profileInteractions": 754,
+      "accountsEngaged": 522
+    },
+    "discord": {
+      "members": 34,
+      "onlineNow": 12,
+      "inviteUses": 26
+    }
+  },
+  "audience": {
+    "ageRanges": [
+      { "range": "13-17", "percentage": 9.3 },
+      { "range": "18-24", "percentage": 14.1 },
+      { "range": "25-34", "percentage": 39.7 },
+      { "range": "35-44", "percentage": 26.1 },
+      { "range": "45+", "percentage": 10.8 }
+    ],
+    "topCountries": [
+      { "country": "Pakistan", "percentage": 40.4 },
+      { "country": "India", "percentage": 10.7 },
+      { "country": "Brazil", "percentage": 3.6 },
+      { "country": "Bangladesh", "percentage": 1.9 },
+      { "country": "United States", "percentage": 1.5 }
+    ],
+    "nonFollowersPercentage": 97.8
+  }
+}
